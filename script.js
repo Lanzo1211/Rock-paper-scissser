@@ -12,8 +12,6 @@ const scores = {
   ties: 0,
   streak: 0
 };
-
-// DOM Elements
 const playerScoreEl = document.getElementById('player-score');
 const tieScoreEl = document.getElementById('tie-score');
 const computerScoreEl = document.getElementById('computer-score');
@@ -52,17 +50,14 @@ function determineOutcome(player, computer) {
 function playRound(playerChoice) {
   if (isRoundActive) return;
   isRoundActive = true;
-
-  // Toggle button state
   choiceButtons.forEach(btn => (btn.disabled = true));
 
-  // Reset visuals during shake
   playerBox.className = 'fighter-box';
   computerBox.className = 'fighter-box';
   playerChoiceName.textContent = 'Deciding...';
   computerChoiceName.textContent = 'Deciding...';
 
-  // Default shaking hands
+  
   playerDisplay.textContent = '✊';
   computerDisplay.textContent = '✊';
   playerDisplay.classList.add('shake-player');
@@ -70,7 +65,7 @@ function playRound(playerChoice) {
   statusBanner.textContent = 'Rock... Paper... Scissors...';
 
   setTimeout(() => {
-    // End shaking animation
+    
     playerDisplay.classList.remove('shake-player');
     computerDisplay.classList.remove('shake-computer');
 
@@ -83,7 +78,7 @@ function playRound(playerChoice) {
     playerChoiceName.textContent = playerChoice;
     computerChoiceName.textContent = computerChoice;
 
-    // Apply outcome classes and score update
+    
     if (result === 'win') {
       scores.player++;
       scores.streak++;
