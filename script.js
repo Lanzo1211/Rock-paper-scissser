@@ -72,7 +72,6 @@ function playRound(playerChoice) {
     const computerChoice = getComputerChoice();
     const result = determineOutcome(playerChoice, computerChoice);
 
-    // Update icons and text
     playerDisplay.textContent = icons[playerChoice];
     computerDisplay.textContent = icons[computerChoice];
     playerChoiceName.textContent = playerChoice;
@@ -100,7 +99,6 @@ function playRound(playerChoice) {
 
     updateScoreboard();
 
-    // Re-enable controls
     choiceButtons.forEach(btn => (btn.disabled = false));
     isRoundActive = false;
   }, 900);
